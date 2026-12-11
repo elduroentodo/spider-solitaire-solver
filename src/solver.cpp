@@ -1,0 +1,33 @@
+// Original successful beam-search engine, with portable includes and CLI output paths.
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <cstdlib>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <unordered_set>
+#include <vector>
+using namespace std;using B=array<string,10>;using U=uint64_t;int R(int x){return (x-1)%13+1;}int S(int x){return (x-1)/13;}bool pairOK(int a,int b){return a==b+1&&S(a)==S(b);}bool hid(unsigned char x){return x>=64;}int card(string x){if(x.size()!=2||string("A23456789TJQK").find(x[0])==string::npos||string("cdhs").find(x[1])==string::npos){cerr<<"Invalid card token: "<<x<<"\n";exit(2);}return 1+string("A23456789TJQK").find(x[0])+13*string("cdhs").find(x[1]);}string dec(int x){if(!x)return "empty";return string(1,"A23456789TJQK"[(x-1)%13])+"cdhs"[(x-1)/13];}B start;int stock[5][10];void readb(){for(auto&c:start){string l,x;getline(cin,l);istringstream ss(l);bool h=true;while(ss>>x){if(x=="/"){h=false;continue;}c+=char(card(x)|(h?64:0));}}for(auto&a:stock)for(int&x:a){string s;cin>>s;x=card(s);}}
+struct M{uint8_t i,j,k;};struct P{int prev;M m;};vector<P> paths={{-1,{0,0,0}}};struct N{B b;int p;M m;double q;U h;};int mode,width,seed; string output_prefix;U mix(U x){x^=x>>30;x*=0xbf58476d1ce4e5b9ULL;x^=x>>27;x*=0x94d049bb133111ebULL;return x^(x>>31);}U hashb(B const&b,int stage){array<U,10>a;int i=0;for(auto&c:b){U h=0x9e3779b97f4a7c15ULL;for(unsigned char x:c)h=(h^x)*1099511628211ULL;a[i++]=mix(h);}if(stage==5)sort(a.begin(),a.end());U h=0x517cc1b727220a95ULL;for(auto x:a)h=(h^x)*0x9e3779b97f4a7c15ULL;return h;}
+int count(B const&b){int n=0;for(auto&c:b)n+=c.size();return n;}void uncover(string&c){if(c.size()&&hid(c.back()))c.back()&=63;}void clearRun(string&c){while(c.size()>=13&&R(c.back())==1){bool ok=true;for(int i=1;i<13;i++)if(!pairOK(c[c.size()-1-i],c[c.size()-i])){ok=false;break;}if(!ok)break;c.resize(c.size()-13);uncover(c);}}
+B apply(B b,M m,int stage){if(m.i==10){for(int j=0;j<10;j++){b[j]+=char(stock[stage][j]);clearRun(b[j]);}return b;}auto&a=b[m.i];auto&c=b[m.j];c+=a.substr(m.k);a.resize(m.k);uncover(a);clearRun(c);return b;}
+double score(B const&b,int stage){double q=0;int n=0,hidden=0,emp=0,top[14]={},need[14]={};for(auto&c:b){n+=c.size();if(c.empty()){emp++;continue;}int run=0,blocks=0;for(int i=0;i<(int)c.size();i++){int x=c[i];if(hid(x)){hidden++;continue;}if(i&&!hid(c[i-1])&&pairOK(c[i-1],x)){run++;q+=7+run*(mode==2?2.2:.8);}else{run=1;blocks++;if(i&&!hid(c[i-1]))q+=(R(c[i-1])==R(x)+1?1:-3);}}top[R(c.back())]++;int st=c[c.size()-run];if(R(st)<13)need[R(st)+1]++;q+=run*run*(mode==1?1.5:mode==2?.7:1.1);q-=blocks*(mode==3?5:2);}q+=(54+10*stage-n)*15-hidden*(mode==1?20:mode==3?36:28)+emp*(mode==2?45:mode==3?80:65);for(int r=2;r<=13;r++)q+=top[r]?2.5+min(need[r],top[r])*1.5:-need[r]*.8;return q;}
+void report(vector<M>p,ostream&o){B b=start;int stage=0,k=0;for(auto m:p){o<<++k<<' ';if(m.i==10){o<<"L\n";b=apply(b,m,stage++);continue;}o<<m.i+1<<' '<<m.j+1<<' ';for(int i=m.k;i<b[m.i].size();i++)o<<dec(b[m.i][i])<<' ';o<<"on "<<dec(b[m.j].empty()?0:b[m.j].back());auto z=apply(b,m,stage);if(z[m.i].size()&&m.k&&hid(b[m.i][m.k-1]))o<<" reveal "<<dec(z[m.i].back());int n=count(b)-count(z);if(n)o<<" REMOVED "<<n;o<<'\n';b=z;}for(int i=0;i<10;i++){o<<i+1<<": ";for(unsigned char x:b[i])o<<(hid(x)?"*":"")<<dec(x&63)<<' ';o<<'\n';}o<<"REMAIN "<<count(b)<<" STOCK "<<5-stage<<endl;}
+void save(N const&n,string suffix){vector<M>p;int a=n.p;if(n.m.i!=255)p.push_back(n.m);while(a>0){p.push_back(paths[a].m);a=paths[a].prev;}reverse(p.begin(),p.end());ofstream f(output_prefix + suffix + ".txt"); if(!f){cerr<<"Cannot write output file\n";exit(2);} report(p,f);}void trim(vector<N>&v,int w){if(v.size()>w){nth_element(v.begin(),v.begin()+w,v.end(),[](auto&a,auto&b){return a.q>b.q;});v.resize(w);}}
+int main(int ac,char**av){
+if(ac<5||ac>6){cerr<<"Usage: spider_solver WIDTH MODE SEED DEPTH [OUTPUT_PREFIX] < DEAL\n";return 2;}
+width=atoi(av[1]);mode=atoi(av[2]);seed=atoi(av[3]);int depths=atoi(av[4]);
+if(width<1||mode<1||mode>3||depths<1){cerr<<"WIDTH and DEPTH must be positive; MODE must be 1, 2, or 3.\n";return 2;}
+output_prefix=ac==6?av[5]:"road"+to_string(seed);
+readb();
+int inventory[53]={};
+for(auto &c:start){if(c.empty()||hid(c.back())){cerr<<"Invalid tableau\n";return 2;}for(unsigned char x:c){int v=x&63;if(v<1||v>52){cerr<<"Invalid card\n";return 2;}inventory[v]++;}}
+for(auto &row:stock)for(int x:row){if(x<1||x>52){cerr<<"Invalid stock card\n";return 2;}inventory[x]++;}
+for(int i=1;i<=52;i++)if(inventory[i]!=2){cerr<<"Invalid two-deck inventory\n";return 2;}
+vector<N>beam={{start,0,{255,0,0},score(start,0),hashb(start,0)}};int bestn=105;U total=0;for(int stage=0;stage<=5;stage++){unordered_set<U>seen,dealSeen;vector<N>deals;int w=width*(stage==5?3:1);for(auto&n:beam)seen.insert(n.h);double best=-1e20;int stale=0;for(int d=0;d<(stage==5?depths*4:depths);d++){vector<N>next;double high=-1e20;for(auto&n:beam){auto&b=n.b;int pid=n.p;if(n.m.i!=255){pid=paths.size();paths.push_back({n.p,n.m});}if(stage<5&&all_of(b.begin(),b.end(),[](auto&c){return !c.empty();})){M m{10,0,0};B z=apply(b,m,stage);U h=hashb(z,stage+1);if(dealSeen.insert(h).second){double q=score(z,stage+1)*.85+score(b,stage)*.15+(mix(h^seed)%1000)*.002;deals.push_back({move(z),pid,m,q,h});}}
+for(int i=0;i<10;i++){auto&a=b[i];if(a.empty())continue;for(int k=a.size()-1;k>=0;k--){if(hid(a[k])||(k+1<a.size()&&!pairOK(a[k],a[k+1])))break;bool e=false;for(int j=0;j<10;j++){if(i==j)continue;auto&c=b[j];if(c.empty()){if(k==0&&stage==5)continue;if(stage==5&&e)continue;e=true;}else if(R(c.back())!=R(a[k])+1)continue;M m{(uint8_t)i,(uint8_t)j,(uint8_t)k};B z=apply(b,m,stage);U h=hashb(z,stage);if(!seen.insert(h).second)continue;double q=score(z,stage)+(mix(h^seed)%1000)*.004;high=max(high,q);N node{move(z),pid,m,q,h};if(stage==5){int n=count(node.b);if(n<bestn){bestn=n;save(node,"best");cerr<<"NEW remain "<<n<<" d "<<d<<" seen "<<seen.size()<<endl;if(n==0){save(node,"WIN");return 0;}}}next.push_back(move(node));}}}}
+if(deals.size()>width*8)trim(deals,width*3);if(next.empty())break;trim(next,w);beam=move(next);if(high>best+.001){best=high;stale=0;}else stale++;if(d%10==0)cerr<<"stage "<<stage<<" depth "<<d<<" seen "<<seen.size()<<" q "<<high<<" deals "<<deals.size()<<" paths "<<paths.size()<<endl;if(stage<5&&stale>18&&d>25)break;if(stage==5&&stale>90)break;}total+=seen.size();cerr<<"STAGE END "<<stage<<" total "<<total<<" best "<<best<<endl;if(stage==5)break;if(deals.empty())break;trim(deals,width);beam=move(deals);for(auto&n:beam)n.q=score(n.b,stage+1);}
+return 1;
+}

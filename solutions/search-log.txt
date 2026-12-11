@@ -1,0 +1,34 @@
+stage 0 depth 0 seen 8 q -1562.16 deals 1 paths 1
+STAGE END 0 total 526 best -1399.51
+stage 1 depth 0 seen 5350 q -1443.14 deals 526 paths 1052
+stage 1 depth 10 seen 240072 q -1032.42 deals 10258 paths 23052
+stage 1 depth 20 seen 590812 q -908.624 deals 10666 paths 45052
+stage 1 depth 30 seen 909504 q -712.372 deals 15188 paths 67052
+STAGE END 1 total 940468 best -712.372
+stage 2 depth 0 seen 23696 q -790.212 deals 2200 paths 71452
+stage 2 depth 10 seen 344493 q -431.86 deals 12669 paths 93452
+stage 2 depth 20 seen 846661 q -182.968 deals 15768 paths 115452
+stage 2 depth 30 seen 1438583 q -104.536 deals 6600 paths 137452
+STAGE END 2 total 2444649 best -103.956
+stage 3 depth 0 seen 19834 q -270.172 deals 2200 paths 141852
+stage 3 depth 10 seen 375938 q 39.596 deals 9656 paths 163852
+stage 3 depth 20 seen 920956 q 113.264 deals 15506 paths 185852
+stage 3 depth 30 seen 1214326 q 87.868 deals 16333 paths 207852
+STAGE END 3 total 3673015 best 113.492
+stage 4 depth 0 seen 26653 q 28.276 deals 2200 paths 212252
+stage 4 depth 10 seen 552523 q 415.38 deals 11431 paths 234252
+stage 4 depth 20 seen 1117617 q 454.492 deals 6600 paths 256252
+stage 4 depth 30 seen 1536665 q 441.124 deals 6600 paths 278252
+STAGE END 4 total 5245745 best 454.992
+NEW remain 78 d 0 seen 2201
+stage 5 depth 0 seen 21484 q 341.58 deals 0 paths 282652
+NEW remain 65 d 3 seen 250705
+stage 5 depth 10 seen 1812013 q 658.952 deals 0 paths 348652
+NEW remain 52 d 14 seen 2519150
+stage 5 depth 20 seen 3991865 q 1106.26 deals 0 paths 414652
+stage 5 depth 30 seen 6564623 q 1350.05 deals 0 paths 480652
+NEW remain 39 d 32 seen 7088939
+stage 5 depth 40 seen 9497524 q 2018.99 deals 0 paths 546652
+NEW remain 26 d 41 seen 9563036
+NEW remain 13 d 44 seen 10534449
+NEW remain 0 d 46 seen 11003184

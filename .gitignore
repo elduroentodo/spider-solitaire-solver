@@ -1,0 +1,6 @@
+build/
+__pycache__/
+*.pyc
+road*best.txt
+road*WIN.txt
+.DS_Store

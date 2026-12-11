@@ -1,0 +1,187 @@
+1 5 9 Qc on Kd reveal Kc
+2 9 5 Qc on Kc
+3 10 1 7c on 8d reveal 2c
+4 3 1 6d on 7c reveal 6h
+5 3 8 6h on 7s reveal 4s
+6 4 8 5c on 6h reveal Kh
+7 3 8 4s on 5c reveal 2d
+8 L
+9 10 1 Tc on Jc
+10 6 5 Js on Qs
+11 6 9 4s on 5s reveal 2d
+12 10 3 2c on 3c reveal 4d
+13 6 4 2d on 3s reveal 3c
+14 6 10 3c on 4d reveal 3h
+15 6 2 3h on 4h reveal Ah
+16 6 8 Ah on 2h
+17 8 2 2h Ah on 3h
+18 3 8 3c 2c on 4s
+19 3 10 2d on 3c reveal Ah
+20 3 10 Ah on 2d reveal 7c
+21 3 7 7c on 8h
+22 5 6 Qs Js on empty
+23 1 5 Jc Tc on Qc
+24 9 1 5s 4s on 6d
+25 6 9 Qs Js on Kd
+26 4 6 2d on empty
+27 4 1 3s on 4s
+28 6 1 2d on 3s
+29 4 6 Kh on empty reveal Ac
+30 9 6 Qs Js on Kh
+31 4 8 Ac on 2c reveal 3s
+32 9 3 Kd on empty reveal 4c
+33 8 9 3c 2c Ac on 4c
+34 4 8 3s on 4s reveal Ts
+35 4 6 Ts on Js reveal Ad
+36 4 1 Ad on 2d
+37 5 4 Kc Qc Jc Tc on empty reveal 5s
+38 8 5 4s 3s on 5s
+39 9 8 4c 3c 2c Ac on 5c reveal 7d
+40 L
+41 7 3 2s on 3d
+42 7 1 7c on 8c
+43 7 2 8h on 9h
+44 9 4 4h on 5d
+45 9 2 7d on 8h reveal 3h
+46 7 9 2h on 3h reveal 9c
+47 9 4 3h 2h on 4h reveal 6c
+48 8 10 Jc on Qh
+49 8 9 5c 4c 3c 2c Ac on 6c
+50 9 1 6c 5c 4c 3c 2c Ac on 7c
+51 4 9 4h 3h 2h on empty
+52 4 8 5d on 6h
+53 7 4 9c on Tc reveal Kd
+54 5 10 Td on Jc
+55 1 4 8c 7c 6c 5c 4c 3c 2c Ac on 9c REMOVED 13
+56 3 5 2s on 3s
+57 1 3 2d Ad on 3d
+58 9 8 4h 3h 2h on 5d
+59 1 9 5s 4s 3s on empty
+60 1 2 6d on 7d
+61 5 2 5s 4s 3s 2s on 6d reveal Qd
+62 5 7 Qd on Kd reveal 9h
+63 5 10 9h on Td
+64 1 5 7c on empty
+65 1 10 8d on 9h reveal Kh
+66 5 10 7c on 8d
+67 1 5 Kh on empty reveal Kc
+68 1 4 Kc on empty reveal 8s
+69 1 6 8s on 9s reveal 5d
+70 8 1 4h 3h 2h on 5d
+71 L
+72 4 8 8d on 9d
+73 10 4 Qc on Kc
+74 3 10 6c on 7c
+75 2 5 Js on Qs
+76 3 7 3d 2d Ad on 4d
+77 1 4 Jd on Qc
+78 1 6 4h 3h 2h on 5h
+79 7 1 4d 3d 2d Ad on 5d
+80 2 10 5s 4s 3s 2s on 6c
+81 1 2 5d 4d 3d 2d Ad on 6d reveal Ac
+82 1 6 Ac on 2h
+83 10 1 5s 4s 3s 2s on empty
+84 2 8 7d 6d 5d 4d 3d 2d Ad on 8d
+85 10 2 7c 6c on 8h
+86 1 2 5s 4s 3s 2s on 6c
+87 3 1 Kd on empty
+88 4 7 Jd on Qd
+89 4 3 Kc Qc on empty
+90 7 4 Kd Qd Jd on empty reveal 9d
+91 10 7 8d on 9d
+92 9 10 8h on 9h
+93 2 9 2s on 3s
+94 6 9 Ac on 2s
+95 6 2 2h on 3s
+96 9 2 Ac on 2h
+97 5 1 Qs Js on Kd
+98 9 6 2s on 3h
+99 L
+100 8 2 Jh on Qh
+101 9 2 Th on Jh
+102 6 9 2s As on 3s
+103 6 4 5h 4h 3h on 6h
+104 4 10 6h 5h 4h 3h on 7h
+105 10 2 9h 8h 7h 6h 5h 4h 3h on Th
+106 8 10 9d 8d 7d 6d 5d 4d 3d 2d Ad on Td
+107 10 4 Td 9d 8d 7d 6d 5d 4d 3d 2d Ad on Jd REMOVED 13
+108 8 4 5d on empty
+109 9 8 5s 4s 3s 2s As on 6h
+110 6 1 Qs Js Ts 9s 8s on Ks
+111 2 6 Qh Jh Th 9h 8h 7h 6h 5h 4h 3h on Kh
+112 3 9 Jh on empty
+113 10 3 Jc on Qc
+114 9 10 Jh on Qh
+115 2 9 Ac on empty
+116 2 6 2h on 3h
+117 8 2 2s As on 3s
+118 6 8 2h on 3s
+119 9 8 Ac on 2h
+120 6 9 Kh Qh Jh Th 9h 8h 7h 6h 5h 4h 3h on empty
+121 3 6 Kc Qc Jc on empty
+122 2 3 5s 4s 3s 2s As on empty
+123 4 2 5d on 6c
+124 9 4 Kh Qh Jh Th 9h 8h 7h 6h 5h 4h 3h on empty
+125 8 9 Ac on empty
+126 8 4 2h on 3h
+127 3 8 2s As on 3s
+128 4 10 Th 9h 8h 7h 6h 5h 4h 3h 2h on Jh
+129 L
+130 10 2 2s on 3d
+131 7 6 9c 8c on Tc
+132 3 7 7h on 8d
+133 3 1 5s 4s 3s on 6s
+134 10 4 Qh Jh Th 9h 8h 7h 6h 5h 4h 3h 2h on Ks
+135 10 4 Ah on 2h
+136 9 10 Ad on 2d
+137 2 1 2s on 3s
+138 9 1 Ac on 2s
+139 10 2 2d Ad on 3d
+140 10 3 3c on empty
+141 2 10 3d 2d Ad on 4d
+142 2 8 5d on 6d
+143 5 2 5c on 6c
+144 10 8 4d 3d 2d Ad on 5d reveal Td
+145 2 6 7c 6c 5c on 8c
+146 10 5 Td on Jd reveal 4c
+147 10 6 4c on 5c
+148 2 9 9h 8h on empty
+149 2 10 4h 3h 2h Ah on empty
+150 3 6 3c on 4c
+151 2 6 2c on 3c reveal 8s
+152 7 9 7h on 8h
+153 7 5 9d 8d on Td reveal 9s
+154 2 7 8s on 9s reveal Th
+155 2 3 Th on empty reveal 6s
+156 9 3 9h 8h 7h on Th
+157 8 9 6d 5d 4d 3d 2d Ad on empty
+158 8 2 5s 4s 3s 2s As on 6s
+159 8 3 6h on 7h
+160 8 7 7s on 8s reveal 7s
+161 1 6 Ac on 2c REMOVED 13
+162 1 7 6s 5s 4s 3s 2s on 7s
+163 2 8 6s 5s 4s 3s 2s As on 7s reveal Ts
+164 8 1 7s 6s 5s 4s 3s 2s As on 8s reveal Qd REMOVED 13
+165 2 1 Ts on Js reveal 5h
+166 5 8 Jd Td 9d 8d on Qd
+167 2 3 5h on 6h
+168 10 3 4h 3h 2h Ah on 5h
+169 4 5 Qh Jh Th 9h 8h 7h 6h 5h 4h 3h 2h Ah on Kh REMOVED 13
+170 1 4 Qs Js Ts on Ks
+171 8 1 Qd Jd Td 9d 8d on Kd reveal As
+172 8 7 As on 2s reveal 7d
+173 8 1 7d on 8d
+174 7 4 9s 8s 7s 6s 5s 4s 3s 2s As on Ts REMOVED 13
+175 3 4 Th 9h 8h 7h 6h 5h 4h 3h 2h Ah on Jh REMOVED 13
+176 9 1 6d 5d 4d 3d 2d Ad on 7d REMOVED 13
+1: 
+2: 
+3: 
+4: 
+5: 
+6: 
+7: 
+8: 
+9: 
+10: 
+REMAIN 0 STOCK 0
